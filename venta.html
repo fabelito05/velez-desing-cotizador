@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valor de Venta | VELEZ DESIGN</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container venta">
+        <!-- Encabezado -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo-text">VELEZ <span class="logo-highlight">DESIGN</span></h1>
+                <p class="logo-subtitle">VALOR DE VENTA FINAL</p>
+            </div>
+            <div class="nav-buttons">
+                <a href="cotizador.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i> Volver a Items
+                </a>
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="venta-container">
+            <!-- Información del Proyecto -->
+            <section class="seccion-venta">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-info-circle"></i>
+                    Información del Proyecto
+                </h2>
+                
+                <div class="proyecto-info-simple">
+                    <div class="info-simple">
+                        <div class="info-item">
+                            <span class="info-label">Cliente:</span>
+                            <span class="info-value" id="venta-cliente">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Proyecto:</span>
+                            <span class="info-value" id="venta-proyecto">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha:</span>
+                            <span class="info-value" id="venta-fecha">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="costo-total-card">
+                        <h3><i class="fas fa-calculator"></i> Costo Total de Items</h3>
+                        <div class="costo-valor" id="venta-costo">$0.00 USD</div>
+                        <p class="costo-detalle"><span id="venta-cantidad-items">0</span> items en total</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurar Margen -->
+            <section class="seccion-venta margen-section">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-chart-line"></i>
+                    Configurar Margen de Venta
+                </h2>
+                
+                <div class="margen-controls-simple">
+                    <div class="margen-slider-container">
+                        <div class="margen-header">
+                            <h3>Margen de Venta</h3>
+                            <div class="margen-porcentaje">
+                                <span id="margen-display">30</span>%
+                            </div>
+                        </div>
+                        
+                        <input type="range" id="margen-slider" min="10" max="80" value="30" step="1" class="slider">
+                        
+                        <div class="margen-escala">
+                            <span>10%</span>
+                            <span>30%</span>
+                            <span>50%</span>
+                            <span>80%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="margen-presets-simple">
+                        <h4>Opciones Rápidas:</h4>
+                        <div class="presets-grid">
+                            <button class="preset-btn simple" data-margen="20">
+                                <span>20%</span>
+                                <small>Básico</small>
+                            </button>
+                            <button class="preset-btn simple destacado" data-margen="30" id="preset-recomendado">
+                                <span>30%</span>
+                                <small>Recomendado</small>
+                            </button>
+                            <button class="preset-btn simple" data-margen="40">
+                                <span>40%</span>
+                                <small>Premium</small>
+                            </button>
+                            <button class="preset-btn simple" data-margen="50">
+                                <span>50%</span>
+                                <small>Lujo</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cálculo de Valor de Venta -->
+            <section class="seccion-venta calculo-section">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-calculator"></i>
+                    Cálculo del Valor de Venta
+                </h2>
+                
+                <div class="calculo-simple">
+                    <div class="calculo-card">
+                        <div class="calculo-linea">
+                            <div class="calculo-label">
+                                <span>Costo Total</span>
+                                <small>Suma de todos los items</small>
+                            </div>
+                            <div class="calculo-valor" id="calc-costo">$0.00</div>
+                        </div>
+                        
+                        <div class="calculo-linea">
+                            <div class="calculo-label">
+                                <span>Margen de Venta</span>
+                                <small><span id="calc-margen-porcentaje">30</span>% del precio final</small>
+                            </div>
+                            <div class="calculo-valor" id="calc-margen-valor">$0.00</div>
+                        </div>
+                        
+                        <div class="calculo-separador">
+                            <div class="separador-line"></div>
+                            <div class="separador-text">VALOR DE VENTA FINAL</div>
+                            <div class="separador-line"></div>
+                        </div>
+                        
+                        <div class="calculo-linea total">
+                            <div class="calculo-label">
+                                <span>Precio para el Cliente</span>
+                                <small>Valor final de venta</small>
+                            </div>
+                            <div class="calculo-valor-final" id="calc-venta-final">$0.00 USD</div>
+                        </div>
+                    </div>
+                    
+                    <div class="resumen-simple">
+                        <div class="resumen-card-simple">
+                            <h3><i class="fas fa-chart-pie"></i> Resumen</h3>
+                            <div class="resumen-item-simple">
+                                <span>Costo Total:</span>
+                                <span id="resumen-costo">$0.00</span>
+                            </div>
+                            <div class="resumen-item-simple">
+                                <span>Margen Aplicado:</span>
+                                <span id="resumen-margen">30%</span>
+                            </div>
+                            <div class="resumen-item-simple">
+                                <span>Valor de Venta:</span>
+                                <span id="resumen-venta" class="destacado">$0.00</span>
+                            </div>
+                            <div class="resumen-item-simple diferencia">
+                                <span>Margen en $:</span>
+                                <span id="resumen-diferencia" class="positivo">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="rentabilidad-card">
+                            <h3><i class="fas fa-percentage"></i> Composición del Precio</h3>
+                            <div class="composicion-grafico">
+                                <div class="grafico-torta">
+                                    <div class="torta-sector costo" id="torta-costo"></div>
+                                    <div class="torta-sector margen" id="torta-margen"></div>
+                                </div>
+                                <div class="grafico-leyenda">
+                                    <div class="leyenda-item">
+                                        <span class="leyenda-color costo-color"></span>
+                                        <span>Costo: <span id="leyenda-costo">0%</span></span>
+                                    </div>
+                                    <div class="leyenda-item">
+                                        <span class="leyenda-color margen-color"></span>
+                                        <span>Margen: <span id="leyenda-margen">30%</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Acciones Finales -->
+            <section class="seccion-venta acciones-section">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-file-contract"></i>
+                    Generar Cotización
+                </h2>
+                
+                <div class="acciones-finales-simple">
+                    <button class="btn-accion-final btn-pdf" id="btn-generar-pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Descargar PDF</span>
+                        <small>Cotización profesional</small>
+                    </button>
+                    
+                    <button class="btn-accion-final btn-email" id="btn-enviar-email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Enviar por Email</span>
+                        <small>Al correo del cliente</small>
+                    </button>
+                    
+                    <button class="btn-accion-final btn-imprimir" id="btn-imprimir-cotizacion">
+                        <i class="fas fa-print"></i>
+                        <span>Imprimir</span>
+                        <small>Versión para imprimir</small>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p class="footer-text">© 2024 VELEZ DESIGN | Interiorismo a Medida</p>
+            <p class="footer-version">Valor de Venta Versión 1.0</p>
+        </footer>
+    </div>
+
+    <script src="venta.js"></script>
+</body>
+</html>

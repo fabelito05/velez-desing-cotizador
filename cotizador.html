@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador | VELEZ DESIGN</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container cotizador">
+        <!-- Encabezado -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo-text">VELEZ <span class="logo-highlight">DESIGN</span></h1>
+                <p class="logo-subtitle">COTIZADOR PROFESIONAL</p>
+            </div>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </a>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="cotizador-container">
+            <!-- Información del Cliente -->
+            <section class="seccion-cotizador">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-user"></i>
+                    Información del Cliente
+                </h2>
+                <div class="formulario-grid">
+                    <div class="input-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" placeholder="Ej: María González">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="ejemplo@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="proyecto">Nombre del Proyecto</label>
+                        <input type="text" id="proyecto" placeholder="Ej: Diseño de Sala Moderna">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agregar Items -->
+            <section class="seccion-cotizador">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-plus-circle"></i>
+                    Agregar Items a la Cotización
+                </h2>
+                
+                <div class="form-agregar-item">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="item-nombre">Nombre del Item</label>
+                            <input type="text" id="item-nombre" placeholder="Ej: Madera de Roble">
+                        </div>
+                        <div class="input-group">
+                            <label for="item-costo">Costo Unitario (USD)</label>
+                            <input type="number" id="item-costo" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label for="item-cantidad">Cantidad</label>
+                            <input type="number" id="item-cantidad" placeholder="1" min="1" value="1">
+                        </div>
+                        <button class="btn-agregar" id="btn-agregar-item">
+                            <i class="fas fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista de Items -->
+                <div class="items-container">
+                    <h3 class="items-titulo">Items en Cotización</h3>
+                    
+                    <div class="tabla-container">
+                        <table class="tabla-items">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Item</th>
+                                    <th>Costo Unit. (USD)</th>
+                                    <th>Cantidad</th>
+                                    <th>Subtotal (USD)</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-items">
+                                <tr class="fila-vacia">
+                                    <td colspan="6">No hay items agregados. Agrega tu primer item.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen y Total -->
+            <section class="seccion-cotizador resumen">
+                <h2 class="seccion-titulo">
+                    <i class="fas fa-calculator"></i>
+                    Costo Total del Proyecto
+                </h2>
+                
+                <div class="resumen-grid">
+                    <div class="resumen-datos">
+                        <h3>Cliente: <span id="res-cliente">-</span></h3>
+                        <h3>Proyecto: <span id="res-proyecto">-</span></h3>
+                        <p>Fecha: <span id="res-fecha"></span></p>
+                        <p>Items: <span id="res-cantidad-items">0</span></p>
+                    </div>
+                    
+                    <div class="resumen-totales">
+                        <div class="total-line">
+                            <span>Costo Total de Items:</span>
+                            <span id="costo-total">$0.00 USD</span>
+                        </div>
+                        <div class="total-line total-final">
+                            <span>COSTO TOTAL:</span>
+                            <span id="total">$0.00 USD</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="acciones">
+                    <button class="btn btn-secundario" id="btn-limpiar">
+                        <i class="fas fa-trash"></i> Limpiar Todo
+                    </button>
+                    <button class="btn btn-continuar" id="btn-continuar">
+                        <i class="fas fa-arrow-right"></i> Calcular Valor de Venta
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p class="footer-text">© 2024 VELEZ DESIGN | Interiorismo a Medida</p>
+            <p class="footer-version">Cotizador Versión 1.0</p>
+        </footer>
+    </div>
+
+    <script src="cotizador.js"></script>
+</body>
+</html>
